@@ -5,13 +5,13 @@
 Summary:	OpenPA - portable library for atomic operations
 Summary(pl.UTF-8):	OpenPA - przenośna biblioteka operacji atomowych
 Name:		openpa
-Version:	1.0.4
-Release:	3
+Version:	1.0.5
+Release:	1
 License:	BSD-like
 Group:		Libraries
-Source0:	http://trac.mpich.org/projects/openpa/raw-attachment/wiki/Downloads/%{name}-%{version}.tar.gz
-# Source0-md5:	3ad998bb26ac84ee7de262db94dd7656
-URL:		http://trac.mpich.org/projects/openpa/
+Source0:	https://github.com/pmodels/openpa/releases/download/v%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	75766a0aa07d6cdeade6e82c19f251e4
+URL:		https://github.com/pmodels/openpa
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -20,7 +20,7 @@ library that provides atomic primitives (and related constructs) for
 high performance, concurrent software. This project is a collaboration
 between the Mathematics and Computer Science (MCS) division at Argonne
 National Laboratory (ANL) and the HDF Group. The code was originally
-derived from work on the MPICH2 project. 
+derived from work on the MPICH2 project.
 
 %description -l pl.UTF-8
 Celem tego projektu jest dostarczenie mającej otwarte źródła, w dużym
@@ -86,12 +86,12 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc CHANGELOG COPYRIGHT README
-%attr(755,root,root) %{_libdir}/libopa.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libopa.so.1
+%{_libdir}/libopa.so.*.*.*
+%ghost %{_libdir}/libopa.so.1
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libopa.so
+%{_libdir}/libopa.so
 %{_includedir}/opa_*.h
 %{_includedir}/primitives
 %{_pkgconfigdir}/openpa.pc
